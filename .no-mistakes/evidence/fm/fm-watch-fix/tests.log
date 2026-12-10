@@ -1,0 +1,68 @@
+== tests/fm-session-lock-ancestry.test.sh
+ok - session-lock: a published identity is accepted by every gate that reads the lock
+ok - session-lock: a live tagged lock holder is a live foreign owner to a second Windows session
+ok - session-lock: fm-lock.sh protects valid tagged owners and reclaims dead or malformed records
+ok - session-lock: a published Windows Claude pid is accepted only with its session id
+ok - session-lock: a Windows /clear keeps the lock and re-keys its session id
+ok - session-lock: a Windows-tagged lock stays inert off Windows
+ok - session-lock: a task lease follows a live tagged lock holder and goes stale when it exits
+ok - session-lock: a harness in the local process table resolves untagged when ps has no -o option
+ok - session-lock e2e: a version-named session claims the home and arms supervision
+ok - session-lock e2e: a session parented by a harness-named daemon claims the home and arms supervision
+ok - session-lock e2e: a version-named session under a harness-named daemon keeps its own lock
+ok - session-lock e2e: a background session keeps its lock and its supervision across a recycled helper chain and a same-process session-id change
+ok - session-lock: a same-session confirmation waits for the claim lock and refreshes a re-keyed id
+ok - session-lock: a waiting confirmation does not steal another session's lock
+ok - session-lock: a failed lock write restores the previous sidecar
+ok - session-lock: a failed lock write removes a newly created sidecar
+ok - session-lock: a verified reclaim keeps the new sidecar beside the new pid
+ok - session-lock: a re-anchor keeps both supervision actors' task leases live
+ok - session-lock: a re-anchor during a rewake turn keeps the mid-turn auto-arm proof healthy
+ok - session-lock: an omp daemon worker is never the session, and a lock pinned to one is stale
+ok - session-lock e2e: fm-lock.sh refuses under an omp daemon worker and the session reclaims a worker-pinned lock
+ok - session-lock: an opencode pty runtime daemon extends the run to the session above it, and the shared --service daemon anchors nothing
+ok - session-lock e2e: an opencode pty runtime daemon extends the run to the session serve above it
+ok - session-lock e2e: the shared opencode --service daemon yields no lock anchor, and the walk refuses
+ok - session-lock e2e: a live session's lock stays refused but an orphaned pty daemon's lock is reclaimed by a replacement session
+exit=
+== tests/fm-session-lock-ps-denied.test.sh
+ok - live owner with unreadable identity returns a successful verdict
+ok - partial identity reads block reclaim; successfully empty args remain readable
+ok - empty, whitespace and non-numeric lock records allow acquisition
+ok - unreadable owner acquisition: Linux fixture only, skipped
+ok - 126-route parse assigns each field and refuses a blank ppid
+ok - provider records off the defined shape are refused, not parsed
+ok - a provider record with an empty comm field reports a present pid
+ok - ps 1 stays a stop with the provider untouched; ps 127 routes to it
+ok - refused -p with a live ps -V stays a stop; the denial check is cached once
+ok - the denied-ps diagnostic prints once per shell, whatever reads follow
+ok - ps returning no name stays a present pid, never a reclaimable stale one
+ok - denied ps: own lock is owned, foreign live harness is refused and named
+ok - linux stat seam pinned (fixture /proc tree is Linux-only)
+ok - Unicode owner: Linux-only, skipped
+ok - ps denied: ancestry and liveness still resolve through the OS provider
+ok - ps denied with no provider data: the walk refuses, it never guesses
+ok - ps denied: a chain containing no harness is still no harness
+ok - ps works: the fallback provider is never consulted
+ok - e2e blocked ps: the real platform provider identified a real harness tree, identity included
+ok - fm-procinfo.py: ppid verified exact and identity reported for a real process
+ok - fm-procinfo.py: dead pid and broken offsets both produce an empty refusal
+ok - renamed process: the ps route and the ps-free route report one identity
+ok - control bytes preserve identical identity fields across routes
+ok - trailing empty argv elements are dropped; interior empties and argument spaces survive
+ALL PASS
+exit=
+== tests/fm-session-lock-windows-consumers.test.sh
+ok - untagged lock values: the session-pid helpers answer exactly as fm_pid_identity and fm_pid_alive do
+ok - supervision host: a win:<pid> session lock yields the main-session key only while that Windows process lives
+ok - auto-arm: a claim pins a win:<pid> lock holder and reads open only while that holder lives
+ok - auto-arm: mid-turn health accepts a rewake bound to a live win:<pid> holder and drops it when that holder exits
+exit=
+ancestry exit=0
+0
+ok - session-lock e2e: the shared opencode --service daemon yields no lock anchor, and the walk refuses
+ok - session-lock e2e: a live session's lock stays refused but an orphaned pty daemon's lock is reclaimed by a replacement session
+windows-consumers exit=0
+0
+ok - auto-arm: a claim pins a win:<pid> lock holder and reads open only while that holder lives
+ok - auto-arm: mid-turn health accepts a rewake bound to a live win:<pid> holder and drops it when that holder exits
